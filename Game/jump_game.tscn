@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://cjhwf56hfquu6"]
 
-[ext_resource type="Texture2D" uid="uid://1ptywndbk7da" path="res://Game/Assets/Dirt.png" id="1_6u5cp"]
-[ext_resource type="Texture2D" uid="uid://camm3tcn2nsy7" path="res://Game/Assets/DirtGrass.png" id="2_rn3di"]
 [ext_resource type="Texture2D" uid="uid://3pnfmxf11jfy" path="res://Game/Assets/orig.png" id="3_rn3di"]
 [ext_resource type="Texture2D" uid="uid://c8cgbc1fe1ifb" path="res://Game/Assets/floor.png" id="4_4ioud"]
 [ext_resource type="Script" uid="uid://2453jf2nppl1" path="res://Game/character_body_2d.gd" id="4_sul2w"]
@@ -10,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://4qx8wjbjoc5n" path="res://Game/Assets/player_19.png" id="7_4ioud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(1162, 137)
+size = Vector2(1162, 135)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(58, 63)
+size = Vector2(49, 55)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
 animations = [{
@@ -37,158 +35,6 @@ animations = [{
 
 [node name="JumpGame" type="Node2D" unique_id=1602602115]
 
-[node name="Dirt" type="Sprite2D" parent="." unique_id=1782227862]
-position = Vector2(36, 612)
-texture = ExtResource("1_6u5cp")
-
-[node name="Dirt2" type="Sprite2D" parent="Dirt" unique_id=1969913333]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(70, 0)
-
-[node name="Dirt3" type="Sprite2D" parent="Dirt" unique_id=1913115309]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(140, 0)
-
-[node name="Dirt4" type="Sprite2D" parent="Dirt" unique_id=1287180165]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(210, 0)
-
-[node name="Dirt5" type="Sprite2D" parent="Dirt" unique_id=827789463]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(280, 0)
-
-[node name="Dirt6" type="Sprite2D" parent="Dirt" unique_id=1055512214]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(350, 0)
-
-[node name="Dirt7" type="Sprite2D" parent="Dirt" unique_id=1458966618]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(420, 0)
-
-[node name="Dirt8" type="Sprite2D" parent="Dirt" unique_id=1110415402]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(490, 0)
-
-[node name="Dirt9" type="Sprite2D" parent="Dirt" unique_id=804686972]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(560, 0)
-
-[node name="Dirt10" type="Sprite2D" parent="Dirt" unique_id=823821930]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(630, 0)
-
-[node name="Dirt11" type="Sprite2D" parent="Dirt" unique_id=1101926412]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(700, 0)
-
-[node name="Dirt12" type="Sprite2D" parent="Dirt" unique_id=2118579716]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(770, 0)
-
-[node name="Dirt13" type="Sprite2D" parent="Dirt" unique_id=1222019692]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(840, 0)
-
-[node name="Dirt14" type="Sprite2D" parent="Dirt" unique_id=1137908378]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(910, 0)
-
-[node name="Dirt15" type="Sprite2D" parent="Dirt" unique_id=1558094357]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(980, 0)
-
-[node name="Dirt16" type="Sprite2D" parent="Dirt" unique_id=2065242287]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(1050, 0)
-
-[node name="Dirt17" type="Sprite2D" parent="Dirt" unique_id=490796832]
-texture = ExtResource("1_6u5cp")
-offset = Vector2(1120, 0)
-
-[node name="Dirt18" type="Sprite2D" parent="Dirt" unique_id=347276190]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-
-[node name="Dirt19" type="Sprite2D" parent="Dirt" unique_id=1243591198]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(70, 0)
-
-[node name="Dirt20" type="Sprite2D" parent="Dirt" unique_id=1910536288]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(140, 0)
-
-[node name="Dirt21" type="Sprite2D" parent="Dirt" unique_id=949343509]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(210, 0)
-
-[node name="Dirt22" type="Sprite2D" parent="Dirt" unique_id=402421112]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(280, 0)
-
-[node name="Dirt23" type="Sprite2D" parent="Dirt" unique_id=1950177656]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(350, 0)
-
-[node name="Dirt24" type="Sprite2D" parent="Dirt" unique_id=358749591]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(420, 0)
-
-[node name="Dirt25" type="Sprite2D" parent="Dirt" unique_id=2041280349]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(490, 0)
-
-[node name="Dirt26" type="Sprite2D" parent="Dirt" unique_id=1090306955]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(560, 0)
-
-[node name="Dirt27" type="Sprite2D" parent="Dirt" unique_id=582837500]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(630, 0)
-
-[node name="Dirt28" type="Sprite2D" parent="Dirt" unique_id=812713997]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(700, 0)
-
-[node name="Dirt29" type="Sprite2D" parent="Dirt" unique_id=388674820]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(770, 0)
-
-[node name="Dirt30" type="Sprite2D" parent="Dirt" unique_id=1462718300]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(840, 0)
-
-[node name="Dirt31" type="Sprite2D" parent="Dirt" unique_id=147461049]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(910, 0)
-
-[node name="Dirt32" type="Sprite2D" parent="Dirt" unique_id=1352774642]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(980, 0)
-
-[node name="Dirt33" type="Sprite2D" parent="Dirt" unique_id=1813512514]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(1050, 0)
-
-[node name="Dirt34" type="Sprite2D" parent="Dirt" unique_id=1405218525]
-position = Vector2(0, -69)
-texture = ExtResource("2_rn3di")
-offset = Vector2(1120, 0)
-
 [node name="Sky" type="Sprite2D" parent="." unique_id=1436630652]
 show_behind_parent = true
 position = Vector2(572.5, 319.5)
@@ -198,26 +44,26 @@ texture = ExtResource("3_rn3di")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=182268838]
 position = Vector2(74, 475)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=360816652]
-visible = false
-position = Vector2(502, 100.5)
-shape = SubResource("RectangleShape2D_g4v7s")
-
 [node name="Floor" type="Sprite2D" parent="StaticBody2D" unique_id=2057879543]
-position = Vector2(514, -158)
+position = Vector2(500, 102)
+scale = Vector2(1.1108968, 1.0983607)
 texture = ExtResource("4_4ioud")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=360816652]
+position = Vector2(502, 101.5)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1648028803]
 position = Vector2(181, 475)
 script = ExtResource("4_sul2w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2107115418]
-position = Vector2(-2, -0.5)
+position = Vector2(-0.5, 5.5)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1485647383]
-position = Vector2(0, 4)
+position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"Run"
 autoplay = "Run"
-frame_progress = 0.10803913
+frame_progress = 0.014871175
