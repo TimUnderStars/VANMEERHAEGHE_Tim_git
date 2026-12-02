@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
-const jump_speed = -600.0
+@export var SPEED = 300.0
+@export var jump_speed = -600.0
 
 
 func _physics_process(delta: float) -> void:
