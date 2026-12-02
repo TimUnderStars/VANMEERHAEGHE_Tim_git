@@ -1,11 +1,30 @@
 [gd_scene format=3 uid="uid://cjhwf56hfquu6"]
 
+[ext_resource type="Texture2D" uid="uid://7thv3ke3ixb7" path="res://Game/Assets/floor1.png" id="3_4ioud"]
 [ext_resource type="Texture2D" uid="uid://3pnfmxf11jfy" path="res://Game/Assets/orig.png" id="3_rn3di"]
 [ext_resource type="Texture2D" uid="uid://c8cgbc1fe1ifb" path="res://Game/Assets/floor.png" id="4_4ioud"]
+[ext_resource type="Texture2D" uid="uid://bawb6m3l8b3ro" path="res://Game/Assets/floor2.png" id="4_6ss0j"]
 [ext_resource type="Script" uid="uid://2453jf2nppl1" path="res://Game/character_body_2d.gd" id="4_sul2w"]
 [ext_resource type="Texture2D" uid="uid://bmj0fmk5xcf17" path="res://Game/Assets/Player.png" id="5_i0ixf"]
 [ext_resource type="Texture2D" uid="uid://cwr1mq1otwuj3" path="res://Game/Assets/player_17.png" id="6_6o478"]
 [ext_resource type="Texture2D" uid="uid://4qx8wjbjoc5n" path="res://Game/Assets/player_19.png" id="7_4ioud"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4ioud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4ioud")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6ss0j")
+}],
+"loop": 1,
+"name": &"MovingFloor",
+"speed": 20.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(1162, 135)
@@ -44,10 +63,13 @@ texture = ExtResource("3_rn3di")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=182268838]
 position = Vector2(74, 475)
 
-[node name="Floor" type="Sprite2D" parent="StaticBody2D" unique_id=2057879543]
-position = Vector2(500, 102)
-scale = Vector2(1.1108968, 1.0983607)
-texture = ExtResource("4_4ioud")
+[node name="AnimatedFloor" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=2069943157]
+position = Vector2(500, 103)
+scale = Vector2(1.1245136, 1.1311475)
+sprite_frames = SubResource("SpriteFrames_57qmd")
+animation = &"MovingFloor"
+autoplay = "MovingFloor"
+frame_progress = 0.9953742
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=360816652]
 position = Vector2(502, 101.5)
@@ -61,9 +83,9 @@ script = ExtResource("4_sul2w")
 position = Vector2(-0.5, 5.5)
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1485647383]
+[node name="AnimatedPlayer" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1485647383]
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"Run"
 autoplay = "Run"
-frame_progress = 0.014871175
+frame_progress = 0.011479631
