@@ -19,6 +19,7 @@ animations = [{
 }]
 
 [node name="Bat" type="StaticBody2D" unique_id=436410725]
+position = Vector2(275, 220)
 script = ExtResource("1_pxf5d")
 
 [node name="AnimatedBat" type="AnimatedSprite2D" parent="." unique_id=956420584]
