@@ -4,7 +4,9 @@ extends CharacterBody2D
 @export var SPEED = 300.0
 @export var jump_speed = -600.0
 @export var jump_cut_multiplier = 0.5
+@export var health = 3
 
+func _ready (): print(health, " hearts")
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
