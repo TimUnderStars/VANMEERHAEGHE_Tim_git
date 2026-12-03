@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjv01qk3sp3gp"]
 
-[ext_resource type="Script" uid="uid://cgu4o1t5tp2v" path="res://Scripts/StartButton.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://c6tnh3oevsn7j" path="res://Scripts/NewStartButton.gd" id="1_jjgbg"]
 
 [node name="Main" type="Control" unique_id=1209820932]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="." unique_id=1087785898]
+[node name="StartButton" type="Button" parent="." unique_id=1087785898]
 layout_mode = 0
 offset_left = 467.0
 offset_top = 418.0
@@ -19,4 +19,4 @@ offset_bottom = 477.0
 text = "Commencer"
 script = ExtResource("1_jjgbg")
 
-[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
