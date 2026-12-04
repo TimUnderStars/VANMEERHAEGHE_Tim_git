@@ -98,10 +98,12 @@ autoplay = "Run"
 frame_progress = 0.50691557
 
 [node name="Health_bar" type="CanvasLayer" parent="." unique_id=111360213]
+scale = Vector2(2, 1.7)
+transform = Transform2D(2, 0, 0, 1.7, 0, 0)
 
 [node name="HeartsContainer" type="HBoxContainer" parent="Health_bar" unique_id=1585206295]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 104.0
+offset_bottom = 42.0
 script = ExtResource("9_amsju")
 
 [node name="Heart1" type="TextureRect" parent="Health_bar/HeartsContainer" unique_id=1862771024]
