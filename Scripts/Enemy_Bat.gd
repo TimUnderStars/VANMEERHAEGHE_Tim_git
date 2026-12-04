@@ -1,6 +1,7 @@
-extends StaticBody2D
+extends Enemy
 
 func _ready():
-	var bat = Enemy.new("Bat", 3, 20)
-	bat.print_type()
-	
+	type = "Bat"
+	damages_dealt = 3
+	speed = 20
+	print_type()

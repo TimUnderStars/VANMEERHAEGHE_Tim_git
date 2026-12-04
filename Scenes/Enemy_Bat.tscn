@@ -22,7 +22,6 @@ animations = [{
 size = Vector2(73, 50)
 
 [node name="Bat" type="StaticBody2D" unique_id=436410725]
-position = Vector2(275, 220)
 script = ExtResource("1_pxf5d")
 
 [node name="AnimatedBat" type="AnimatedSprite2D" parent="." unique_id=956420584]
@@ -33,5 +32,3 @@ frame_progress = 0.21526557
 [node name="BatCollisions" type="CollisionShape2D" parent="." unique_id=1282768378]
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_tqcs3")
-
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1182376878]
