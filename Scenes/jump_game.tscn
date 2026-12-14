@@ -59,11 +59,13 @@ animations = [{
 [node name="JumpGame" type="Node2D" unique_id=1602602115]
 
 [node name="BatSpawner" type="Marker2D" parent="." unique_id=552869474]
-position = Vector2(1195, 299)
+position = Vector2(1078, 319)
 script = ExtResource("1_mgemp")
 scene_to_spawn = ExtResource("11_tsrck")
 
 [node name="SpawnTimerBat" type="Timer" parent="BatSpawner" unique_id=634491181]
+wait_time = 3.0
+autostart = true
 
 [node name="Sky" type="Sprite2D" parent="." unique_id=1436630652]
 show_behind_parent = true
@@ -149,3 +151,5 @@ vertical_alignment = 1
 [node name="Rejouer" type="Button" parent="GameOverMenu" unique_id=5422543]
 offset_right = 8.0
 offset_bottom = 8.0
+
+[connection signal="timeout" from="BatSpawner/SpawnTimerBat" to="BatSpawner" method="_on_spawner_timeout"]
