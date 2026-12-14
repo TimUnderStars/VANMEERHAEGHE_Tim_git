@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cjhwf56hfquu6"]
 
+[ext_resource type="Script" uid="uid://c742y8lbwcytb" path="res://Scripts/bat_spawner.gd" id="1_mgemp"]
 [ext_resource type="Texture2D" uid="uid://3pnfmxf11jfy" path="res://Game/Assets/orig.png" id="1_qsd7m"]
 [ext_resource type="Texture2D" uid="uid://7thv3ke3ixb7" path="res://Game/Assets/floor1.png" id="2_8wd75"]
 [ext_resource type="Texture2D" uid="uid://c8cgbc1fe1ifb" path="res://Game/Assets/floor.png" id="3_amsju"]
@@ -57,17 +58,24 @@ animations = [{
 
 [node name="JumpGame" type="Node2D" unique_id=1602602115]
 
+[node name="BatSpawner" type="Marker2D" parent="." unique_id=552869474]
+position = Vector2(1195, 299)
+script = ExtResource("1_mgemp")
+scene_to_spawn = ExtResource("11_tsrck")
+
+[node name="SpawnTimerBat" type="Timer" parent="BatSpawner" unique_id=634491181]
+
 [node name="Sky" type="Sprite2D" parent="." unique_id=1436630652]
 show_behind_parent = true
 position = Vector2(572.5, 319.5)
 scale = Vector2(2.0086806, 2.0030863)
 texture = ExtResource("1_qsd7m")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=182268838]
-position = Vector2(74, 475)
+[node name="Floor" type="StaticBody2D" parent="." unique_id=182268838]
+position = Vector2(72, 472)
 collision_mask = 0
 
-[node name="AnimatedFloor" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=2069943157]
+[node name="AnimatedFloor" type="AnimatedSprite2D" parent="Floor" unique_id=2069943157]
 position = Vector2(500, 103)
 scale = Vector2(1.1245136, 1.1311475)
 sprite_frames = SubResource("SpriteFrames_57qmd")
@@ -75,22 +83,22 @@ animation = &"MovingFloor"
 autoplay = "MovingFloor"
 frame_progress = 0.54099005
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=360816652]
+[node name="FloorCollisions" type="CollisionShape2D" parent="Floor" unique_id=360816652]
 position = Vector2(502, 101.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1648028803]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1648028803]
 position = Vector2(181, 475)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("5_qsd7m")
 jump_cut_multiplier = 0.7
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2107115418]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2107115418]
 position = Vector2(-0.5, 5.5)
 shape = SubResource("RectangleShape2D_yf5fn")
 
-[node name="AnimatedPlayer" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1485647383]
+[node name="AnimatedPlayer" type="AnimatedSprite2D" parent="Player" unique_id=1485647383]
 position = Vector2(0, 6)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"Run"
@@ -118,7 +126,8 @@ texture = ExtResource("10_tsrck")
 layout_mode = 2
 texture = ExtResource("10_tsrck")
 
-[node name="Bat" parent="." unique_id=436410725 instance=ExtResource("11_tsrck")]
+[node name="EnemyBat" parent="." unique_id=436410725 instance=ExtResource("11_tsrck")]
+visible = false
 position = Vector2(180, 359)
 collision_layer = 4
 collision_mask = 0
