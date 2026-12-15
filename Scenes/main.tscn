@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bjv01qk3sp3gp"]
 
+[ext_resource type="Texture2D" uid="uid://3pnfmxf11jfy" path="res://Game/Assets/orig.png" id="1_bo1nx"]
 [ext_resource type="Script" uid="uid://c6tnh3oevsn7j" path="res://Scripts/NewStartButton.gd" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://sbh50gv4sy7e" path="res://Game/Assets/dbchihl-d82fbe86-c8a6-4ca9-a719-7eddd7583d11.png" id="3_8gbba"]
+
+[sub_resource type="SystemFont" id="SystemFont_g2hk4"]
 
 [node name="Main" type="Control" unique_id=1209820932]
 layout_mode = 3
@@ -10,13 +14,59 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Background" type="Node2D" parent="." unique_id=268790036]
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background" unique_id=1505339215]
+position = Vector2(658.00006, 373)
+scale = Vector2(2.3046873, 2.3179014)
+texture = ExtResource("1_bo1nx")
+
 [node name="StartButton" type="Button" parent="." unique_id=1087785898]
 layout_mode = 0
-offset_left = 467.0
-offset_top = 418.0
-offset_right = 708.0
-offset_bottom = 477.0
-text = "Commencer"
+offset_left = 463.0
+offset_top = 470.0
+offset_right = 704.0
+offset_bottom = 529.0
+text = "START"
 script = ExtResource("1_jjgbg")
 
+[node name="Credits" type="Button" parent="StartButton" unique_id=1251510776]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 111.0
+offset_right = 679.0
+offset_bottom = 169.0
+text = "CREDITS"
+icon = ExtResource("3_8gbba")
+expand_icon = true
+
+[node name="ChromeDinoLabel" type="Label" parent="." unique_id=1389222324]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 192.0
+offset_right = 910.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0, 0.19431183, 0.10654869, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_g2hk4")
+text = "CHROME DINO GAME 
+"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="FunnyNoteLabel" type="Label" parent="ChromeDinoLabel" unique_id=137116591]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 81.0
+offset_right = 512.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.0068138014, 0.07723812, 0, 1)
+text = "well not really since you're not
+playing a dino or using Chrome
+and the gameplay is pretty different
+but please enjoy it anyway"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
 [connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
+[connection signal="pressed" from="StartButton/Credits" to="StartButton" method="_on_credits_pressed"]

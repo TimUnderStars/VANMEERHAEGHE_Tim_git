@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://buuohf52dw5xa"]
+
+[ext_resource type="Texture2D" uid="uid://bttj5rm2frfdm" path="res://Game/Assets/CREDITS.png" id="1_i8h6y"]
+[ext_resource type="Script" uid="uid://rcj1f504irm8" path="res://Scripts/back_to_menu.gd" id="2_xbebw"]
+
+[node name="Credits" type="Node2D" unique_id=897258850]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1632139452]
+position = Vector2(573.99994, 323.37497)
+scale = Vector2(0.5981211, 0.6032153)
+texture = ExtResource("1_i8h6y")
+
+[node name="BackToMenu" type="Button" parent="." unique_id=772103110]
+offset_left = 861.0
+offset_top = 567.0
+offset_right = 1112.0
+offset_bottom = 623.0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 21
+text = "Return to main menu"
+script = ExtResource("2_xbebw")
+
+[connection signal="pressed" from="BackToMenu" to="BackToMenu" method="_on_pressed"]
