@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://cjhwf56hfquu6"]
 
-[ext_resource type="Script" uid="uid://c742y8lbwcytb" path="res://Scripts/bat_spawner.gd" id="1_mgemp"]
+[ext_resource type="Script" uid="uid://c742y8lbwcytb" path="res://Scripts/enemy_spawner.gd" id="1_mgemp"]
 [ext_resource type="Texture2D" uid="uid://3pnfmxf11jfy" path="res://Game/Assets/orig.png" id="1_qsd7m"]
 [ext_resource type="Texture2D" uid="uid://7thv3ke3ixb7" path="res://Game/Assets/floor1.png" id="2_8wd75"]
 [ext_resource type="Texture2D" uid="uid://c8cgbc1fe1ifb" path="res://Game/Assets/floor.png" id="3_amsju"]
+[ext_resource type="PackedScene" uid="uid://dxtydh0qrsaat" path="res://Scenes/Enemy_Bee.tscn" id="3_drnqy"]
+[ext_resource type="PackedScene" uid="uid://ce28kc3ebbhfo" path="res://Scenes/Enemy_Ghost.tscn" id="4_gq31g"]
 [ext_resource type="Texture2D" uid="uid://bawb6m3l8b3ro" path="res://Game/Assets/floor2.png" id="4_tsrck"]
 [ext_resource type="Script" uid="uid://2453jf2nppl1" path="res://Scripts/Player.gd" id="5_qsd7m"]
 [ext_resource type="Texture2D" uid="uid://bmj0fmk5xcf17" path="res://Game/Assets/Player.png" id="6_drnqy"]
 [ext_resource type="Texture2D" uid="uid://cwr1mq1otwuj3" path="res://Game/Assets/player_17.png" id="7_gq31g"]
 [ext_resource type="Texture2D" uid="uid://4qx8wjbjoc5n" path="res://Game/Assets/player_19.png" id="8_duvna"]
-[ext_resource type="Script" uid="uid://4f5shkof5kxw" path="res://Scenes/HeartsContainer.gd" id="9_amsju"]
+[ext_resource type="Script" uid="uid://4f5shkof5kxw" path="res://Scripts/HeartsContainer.gd" id="9_amsju"]
 [ext_resource type="Texture2D" uid="uid://dtm8id8wcekj3" path="res://Game/Assets/heart_32x32.png" id="10_tsrck"]
 [ext_resource type="PackedScene" uid="uid://dowo836uk27wl" path="res://Scenes/Enemy_Bat.tscn" id="11_tsrck"]
 
@@ -59,11 +61,29 @@ animations = [{
 [node name="JumpGame" type="Node2D" unique_id=1602602115]
 
 [node name="BatSpawner" type="Marker2D" parent="." unique_id=552869474]
-position = Vector2(1078, 319)
+position = Vector2(1100, 300)
 script = ExtResource("1_mgemp")
 scene_to_spawn = ExtResource("11_tsrck")
 
-[node name="SpawnTimerBat" type="Timer" parent="BatSpawner" unique_id=634491181]
+[node name="SpawnTimer" type="Timer" parent="BatSpawner" unique_id=634491181]
+wait_time = 3.0
+autostart = true
+
+[node name="BeeSpawner" type="Marker2D" parent="." unique_id=533633905]
+position = Vector2(1100, 450)
+script = ExtResource("1_mgemp")
+scene_to_spawn = ExtResource("3_drnqy")
+
+[node name="SpawnTimer" type="Timer" parent="BeeSpawner" unique_id=165905403]
+wait_time = 3.0
+autostart = true
+
+[node name="GhostSpawner" type="Marker2D" parent="." unique_id=1903403045]
+position = Vector2(1100, 375)
+script = ExtResource("1_mgemp")
+scene_to_spawn = ExtResource("4_gq31g")
+
+[node name="SpawnTimer" type="Timer" parent="GhostSpawner" unique_id=1550286543]
 wait_time = 3.0
 autostart = true
 
@@ -75,6 +95,7 @@ texture = ExtResource("1_qsd7m")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=182268838]
 position = Vector2(72, 472)
+collision_layer = 4
 collision_mask = 0
 
 [node name="AnimatedFloor" type="AnimatedSprite2D" parent="Floor" unique_id=2069943157]
@@ -92,7 +113,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1648028803]
 position = Vector2(181, 475)
 collision_layer = 2
-collision_mask = 5
+collision_mask = 13
 script = ExtResource("5_qsd7m")
 jump_cut_multiplier = 0.7
 
@@ -152,4 +173,6 @@ vertical_alignment = 1
 offset_right = 8.0
 offset_bottom = 8.0
 
-[connection signal="timeout" from="BatSpawner/SpawnTimerBat" to="BatSpawner" method="_on_spawner_timeout"]
+[connection signal="timeout" from="BatSpawner/SpawnTimer" to="BatSpawner" method="_on_spawner_timeout"]
+[connection signal="timeout" from="BeeSpawner/SpawnTimer" to="BeeSpawner" method="_on_spawner_timeout"]
+[connection signal="timeout" from="GhostSpawner/SpawnTimer" to="GhostSpawner" method="_on_spawner_timeout"]
