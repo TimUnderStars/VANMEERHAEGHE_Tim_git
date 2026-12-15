@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctih0yv2b2fxx"]
 
-[ext_resource type="Script" uid="uid://4f5shkof5kxw" path="res://Scenes/HeartsContainer.gd" id="1_2docl"]
+[ext_resource type="Script" uid="uid://4f5shkof5kxw" path="res://Scripts/HeartsContainer.gd" id="1_2docl"]
 [ext_resource type="Texture2D" uid="uid://dtm8id8wcekj3" path="res://Game/Assets/heart_32x32.png" id="2_3e1s5"]
 
 [node name="Health" type="Node2D" unique_id=1434576198]
