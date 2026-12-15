@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://4f5shkof5kxw" path="res://Scripts/HeartsContainer.gd" id="9_amsju"]
 [ext_resource type="Texture2D" uid="uid://dtm8id8wcekj3" path="res://Game/Assets/heart_32x32.png" id="10_tsrck"]
 [ext_resource type="PackedScene" uid="uid://dowo836uk27wl" path="res://Scenes/Enemy_Bat.tscn" id="11_tsrck"]
+[ext_resource type="Script" uid="uid://rcj1f504irm8" path="res://Scripts/back_to_menu.gd" id="15_duvna"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
 animations = [{
@@ -169,10 +170,17 @@ text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Rejouer" type="Button" parent="GameOverMenu" unique_id=5422543]
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="BackToMenu2" type="Button" parent="GameOverMenu" unique_id=1467767055]
+offset_left = 861.0
+offset_top = 567.0
+offset_right = 1112.0
+offset_bottom = 623.0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 21
+text = "Return to main menu"
+script = ExtResource("15_duvna")
 
 [connection signal="timeout" from="BatSpawner/SpawnTimer" to="BatSpawner" method="_on_spawner_timeout"]
 [connection signal="timeout" from="BeeSpawner/SpawnTimer" to="BeeSpawner" method="_on_spawner_timeout"]
 [connection signal="timeout" from="GhostSpawner/SpawnTimer" to="GhostSpawner" method="_on_spawner_timeout"]
+[connection signal="pressed" from="GameOverMenu/BackToMenu2" to="GameOverMenu/BackToMenu2" method="_on_pressed"]
