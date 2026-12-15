@@ -13,3 +13,8 @@ func _init(p_type: String = "Enemy", p_damages: int = 1, p_speed: int = 10) -> v
 
 func print_type() -> void:
 	print(type, " : ", damages_dealt, " DMG ; ", speed, " SPD ")
+
+func _physics_process(delta: float) -> void:
+	position.x -= speed * delta
+	
+	
