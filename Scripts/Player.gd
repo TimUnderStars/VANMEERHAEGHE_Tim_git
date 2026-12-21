@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 			print ("Vie après DGT : ", health)
 			can_take_damages = false
 			process_mode = Node.PROCESS_MODE_DISABLED
-			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(0.5).timeout
 			can_take_damages = true
 			process_mode = Node.PROCESS_MODE_INHERIT
 			break
