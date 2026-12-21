@@ -1,4 +1,4 @@
-extends Enemy
+extends Enemy 
 
 func _ready():
 	type = "Bat"
